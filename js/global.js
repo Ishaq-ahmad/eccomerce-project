@@ -1,6 +1,6 @@
 
 let saveProductArray = JSON.parse(
-    localStorage.getItem("addToCartBag") || []
+    localStorage.getItem("addToCartBag") || '[]'
 );
 bagItemDisplay();
 
