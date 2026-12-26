@@ -50,13 +50,13 @@ cartItems.forEach(item => {
     let quantity = getNumber(item.quantity);
 
 
-    if(cartItems.length > 0 ){
-        shipping += quantity * 100
-    }else if(cartItems.length > 4){
-        shipping = 400
-    }else{
-        shipping = 0
-    }
+    shipping = Math.min(
+        cartItems.reduce(
+            (total, item) => total + Number(item.quantity),
+            0
+        ) * 100,
+        400
+    );
 
     // Validate values
     if (
